@@ -7,7 +7,7 @@
 Tout le texte est ici, en français et en anglais. Les pages partagent src/site.css et src/site.js.
 Les images et les vidéos vivent une seule fois, dans docs/media/ : ce script n'y touche pas.
 """
-import os, re, shutil, sys, zipfile
+import json, os, re, shutil, sys, zipfile
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(ROOT, 'src'))
@@ -436,7 +436,7 @@ def home(c):
         oven=t('Prochain jeu : encore au four.', 'Next game: still in the oven.'),
         socials=socials(c), mail=mail_line(c)))
     return dict(
-        title=t('Baguette Forge · Le studio de Smash Arena', 'Baguette Forge · The studio behind Smash Arena'),
+        title=t('Smash Arena, le party game de Baguette Forge', 'Smash Arena, the party game by Baguette Forge'),
         desc=t('Baguette Forge est un petit studio français de jeux vidéo. Son premier jeu : Smash Arena, un party game à physique jusqu\'à 12 joueurs en ligne. Bientôt sur Steam.',
                'Baguette Forge is a small French game studio. Its first game: Smash Arena, a physics party game for up to 12 players online. Coming soon to Steam.'),
         main=main, hero=True)
@@ -695,8 +695,7 @@ def game(c):
 {follow_band(c)}''')
     return dict(
         title=t('Smash Arena · Party game à physique, jusqu\'à 12 joueurs', 'Smash Arena · Physics party game for up to 12 players'),
-        desc=t("Smash Arena : un party game à physique jusqu'à 12 joueurs en ligne. 15 épreuves, des jouets en briques, 1 seule couronne. Accès anticipé sur Steam, début 2027.",
-               'Smash Arena: a physics party game for up to 12 players online. 15 challenges, brick-built toys, only 1 crown. Early Access on Steam, early 2027.'),
+        desc=t(*GAME_DESC),
         main=main, hero=True)
 
 
@@ -1075,6 +1074,31 @@ def notfound(c):
 
 # ---------------------------------------------------------------- l'assemblage
 
+GAME_DESC = ("Smash Arena : un party game à physique jusqu'à 12 joueurs en ligne. 15 épreuves, des jouets en briques, 1 seule couronne. Accès anticipé sur Steam, début 2027.",
+             'Smash Arena: a physics party game for up to 12 players online. 15 challenges, brick-built toys, only 1 crown. Early Access on Steam, early 2027.')
+
+
+def ld(c):
+    """L'étiquette cachée pour les moteurs de recherche : qui est le studio, et que Smash Arena est un jeu vidéo."""
+    studio = {'@type': 'Organization', '@id': DOMAIN + '/#studio', 'name': 'Baguette Forge', 'url': DOMAIN + '/',
+              'logo': DOMAIN + '/media/icone-512.png', 'email': MAIL, 'sameAs': [u for _, u in SOCIAL]}
+    site = {'@type': 'WebSite', '@id': DOMAIN + '/#site', 'name': 'Baguette Forge', 'url': DOMAIN + '/',
+            'inLanguage': ['fr', 'en'], 'publisher': {'@id': studio['@id']}}
+    graph = [studio, site]
+    if c.key in ('home', 'game', 'press'):
+        graph.append({
+            '@type': 'VideoGame', '@id': DOMAIN + '/#smash-arena', 'name': 'Smash Arena',
+            'url': DOMAIN + '/' + ('en/' if c.lang == 'en' else '') + FILES['game'][0],
+            'description': c.t(*GAME_DESC), 'image': DOMAIN + '/media/partage.jpg',
+            'genre': c.t(['Party game', 'Jeu multijoueur', 'Jeu de physique'], ['Party game', 'Multiplayer', 'Physics game']),
+            'gamePlatform': 'PC', 'operatingSystem': 'Windows', 'applicationCategory': 'Game',
+            'playMode': ['MultiPlayer', 'SinglePlayer'],
+            'numberOfPlayers': {'@type': 'QuantitativeValue', 'minValue': 1, 'maxValue': 12},
+            'inLanguage': c.lang, 'author': {'@id': studio['@id']}, 'publisher': {'@id': studio['@id']},
+            'sameAs': STEAM})
+    data = json.dumps({'@context': 'https://schema.org', '@graph': graph}, ensure_ascii=False, separators=(',', ':'))
+    return '<script type="application/ld+json">%s</script>' % data.replace('</', '<\\/')
+
 def read(p):
     with open(os.path.join(ROOT, p), encoding='utf-8') as f:
         return f.read()
@@ -1124,7 +1148,8 @@ def full_doc(c, d, css, js):
                  '<meta name="twitter:card" content="summary_large_image">',
                  '<link rel="icon" href="%sfavicon.ico" sizes="48x48">' % c.up,
                  '<link rel="icon" type="image/png" sizes="192x192" href="%smedia/icone-192.png">' % c.up,
-                 '<link rel="apple-touch-icon" href="%smedia/icone-180.png">' % c.up]
+                 '<link rel="apple-touch-icon" href="%smedia/icone-180.png">' % c.up,
+                 ld(c)]
     if c.mode == 'site':     # le vrai site sert ses propres polices : rien ne part chez Google
         head += ['<link rel="preload" href="%sassets/fonts/lilita-one-latin.woff2" as="font" type="font/woff2" crossorigin>' % c.up,
                  '<link rel="preload" href="%sassets/fonts/nunito-latin.woff2" as="font" type="font/woff2" crossorigin>' % c.up,
