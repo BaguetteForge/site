@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Baguette Forge · Le studio de Smash Arena</title>
+<meta name="description" content="Baguette Forge est un petit studio français de jeux vidéo. Son premier jeu : Smash Arena, un party game à physique jusqu'à 12 joueurs en ligne. Bientôt sur Steam.">
+<meta name="theme-color" content="#070D1C">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://baguetteforge.com/">
+<link rel="alternate" hreflang="fr" href="https://baguetteforge.com/">
+<link rel="alternate" hreflang="en" href="https://baguetteforge.com/en/">
+<link rel="alternate" hreflang="x-default" href="https://baguetteforge.com/en/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Baguette Forge">
+<meta property="og:title" content="Baguette Forge · Le studio de Smash Arena">
+<meta property="og:description" content="Baguette Forge est un petit studio français de jeux vidéo. Son premier jeu : Smash Arena, un party game à physique jusqu'à 12 joueurs en ligne. Bientôt sur Steam.">
+<meta property="og:url" content="https://baguetteforge.com/">
+<meta property="og:image" content="https://baguetteforge.com/media/partage.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="192x192" href="media/icone-192.png">
+<link rel="apple-touch-icon" href="media/icone-180.png">
+<link rel="preload" href="assets/fonts/lilita-one-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/nunito-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<header class="bar on-dark">
+  <div class="wrap bar-in">
+    <a class="brand" href="#haut"><img src="media/baguette-forge-marque.webp" width="62" height="48" alt=""><span>Baguette Forge</span></a>
+    <nav class="nav" id="menu" aria-label="Menu">
+      <a href="smash-arena.html">Smash Arena</a>
+      <a href="studio.html">Studio</a>
+      <a href="presse.html">Presse</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <div class="lang" role="group" aria-label="Langue"><span aria-current="true">FR</span><a href="en/" lang="en" hreflang="en">EN</a></div>
+    <a class="brick sm" href="https://store.steampowered.com/app/5608870/Smash_Arena/?utm_source=site&amp;utm_campaign=apercu&amp;utm_content=barre" target="_blank" rel="noopener">Wishlist</a>
+    <button type="button" class="burger" aria-expanded="false" aria-controls="menu"><svg class="m" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5.500h14M3 10h14M3 14.500h14"/></svg><svg class="x" viewBox="0 0 20 20" aria-hidden="true"><path d="M4.500 4.500l11 11M15.500 4.500l-11 11"/></svg><span class="sr">Menu</span></button>
+  </div>
+</header>
+<main data-lang="fr">
+<section class="hero on-dark" id="haut">
+  <div class="hero-media">
+    <img src="media/hero-poster.jpg" alt="" fetchpriority="high">
+    <video id="hero-video" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-lg="media/hero-720.mp4" data-sm="media/hero-480.mp4"></video>
+  </div>
+  <div class="wrap hero-in">
+    <h1><img src="media/logo-smash-arena.webp" width="880" height="480" alt="Smash Arena"></h1>
+    <p class="say"><span>12 joueurs. 15 épreuves.</span><span class="g">1 seule couronne.</span></p>
+    <div class="cta-row">
+      <a class="brick" id="cta-haut" data-cta href="https://store.steampowered.com/app/5608870/Smash_Arena/?utm_source=site&amp;utm_campaign=apercu&amp;utm_content=haut" target="_blank" rel="noopener">Ajouter à ma liste Steam</a>
+      <a class="ghost" href="#bande-annonce" data-trailer><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.500 1.800v12.400a.8.8 0 0 0 1.250.650l9-6.200a.8.8 0 0 0 0-1.300l-9-6.200A.8.8 0 0 0 3.500 1.800z"/></svg>Voir la bande-annonce</a>
+    </div>
+    <p class="when"><i></i>Accès anticipé · Début 2027 · PC</p>
+  </div>
+  <button type="button" class="hero-pause" id="hero-pause" hidden>
+    <svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><rect x="2.5" y="2" width="4" height="12" rx="1"/><rect x="9.5" y="2" width="4" height="12" rx="1"/></svg>
+    <svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.200v11.600a.7.7 0 0 0 1.100.600l8.400-5.800a.7.7 0 0 0 0-1.200L5.100 1.600A.7.7 0 0 0 4 2.200z"/></svg>
+    <span class="sr" id="hero-pause-label">Mettre la vidéo en pause</span>
+  </button>
+</section>
+<div class="ticker" aria-label="Le jeu en quelques mots"><div class="ticker-run"><span>12 joueurs en ligne</span><span>15 épreuves</span><span>1 seule couronne</span><span>De la vraie physique</span><span>Entre amis ou contre des robots</span><span>Manette ou clavier</span><span>11 langues</span><span>12 joueurs en ligne</span><span>15 épreuves</span><span>1 seule couronne</span><span>De la vraie physique</span><span>Entre amis ou contre des robots</span><span>Manette ou clavier</span><span>11 langues</span><span class="dup" aria-hidden="true">12 joueurs en ligne</span><span class="dup" aria-hidden="true">15 épreuves</span><span class="dup" aria-hidden="true">1 seule couronne</span><span class="dup" aria-hidden="true">De la vraie physique</span><span class="dup" aria-hidden="true">Entre amis ou contre des robots</span><span class="dup" aria-hidden="true">Manette ou clavier</span><span class="dup" aria-hidden="true">11 langues</span><span class="dup" aria-hidden="true">12 joueurs en ligne</span><span class="dup" aria-hidden="true">15 épreuves</span><span class="dup" aria-hidden="true">1 seule couronne</span><span class="dup" aria-hidden="true">De la vraie physique</span><span class="dup" aria-hidden="true">Entre amis ou contre des robots</span><span class="dup" aria-hidden="true">Manette ou clavier</span><span class="dup" aria-hidden="true">11 langues</span></div></div>
+<section class="band b-light" id="jeu">
+  <div class="wrap">
+    <div class="sh rise"><p class="eyebrow">Bande-annonce</p><h2>Regarde, tu vas comprendre</h2></div>
+    <div class="trailer-wrap rise" id="bande-annonce">
+      <div class="trailer" id="trailer" data-src="media/bande-annonce.mp4" data-poster="media/bande-annonce.jpg">
+        <img src="media/bande-annonce.jpg" width="1280" height="720" loading="lazy" alt="Le gagnant sur le podium, sous les confettis">
+        <button type="button" class="play" id="trailer-play"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.500 1.800v12.400a.8.8 0 0 0 1.250.650l9-6.200a.8.8 0 0 0 0-1.300l-9-6.200A.8.8 0 0 0 3.500 1.800z"/></svg><span class="sr">Lancer la bande-annonce</span></button>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="band b-blue edge on-dark" id="epreuves">
+  <div class="wrap">
+    <div class="sh rise"><p class="eyebrow">15 épreuves</p><h2 class="out">Chaque manche, une nouvelle chute</h2></div>
+    <div class="clips rise">
+      <figure class="clip"><video class="loop" muted loop playsinline preload="none" poster="media/clip-verre.jpg" data-src="media/clip-verre.mp4" aria-label="Un joueur passe à travers une dalle de verre"></video><figcaption>Le Pont de verre</figcaption></figure>
+      <figure class="clip"><video class="loop" muted loop playsinline preload="none" poster="media/clip-balai.jpg" data-src="media/clip-balai.mp4" aria-label="Une barre qui tourne balaie les joueurs"></video><figcaption>Le Balai</figcaption></figure>
+      <figure class="clip"><video class="loop" muted loop playsinline preload="none" poster="media/clip-feu.jpg" data-src="media/clip-feu.mp4" aria-label="Le robot du feu rouge vise un joueur qui a bougé"></video><figcaption>Feu rouge, feu vert</figcaption></figure>
+    </div>
+    <p class="reel-head">Et 12 autres pour te faire tomber</p>
+  </div>
+  <div class="reel"><ul class="reel-run"><li><img src="media/ep/tour.webp" width="640" height="320" loading="lazy" alt=""><span>La Tour</span></li><li><img src="media/ep/parcours.webp" width="640" height="320" loading="lazy" alt=""><span>Le Parcours</span></li><li><img src="media/ep/demenageurs.webp" width="640" height="320" loading="lazy" alt=""><span>Les Déménageurs</span></li><li><img src="media/ep/loup.webp" width="640" height="320" loading="lazy" alt=""><span>Le Loup</span></li><li><img src="media/ep/couleurs.webp" width="640" height="320" loading="lazy" alt=""><span>Le Damier des couleurs</span></li><li><img src="media/ep/bascule.webp" width="640" height="320" loading="lazy" alt=""><span>La Bascule</span></li><li><img src="media/ep/millefeuille.webp" width="640" height="320" loading="lazy" alt=""><span>Le Mille-feuille</span></li><li><img src="media/ep/balance.webp" width="640" height="320" loading="lazy" alt=""><span>La Balance</span></li><li><img src="media/ep/archipel.webp" width="640" height="320" loading="lazy" alt=""><span>L'Archipel</span></li><li><img src="media/ep/pont.webp" width="640" height="320" loading="lazy" alt=""><span>La Traversée</span></li><li><img src="media/ep/chantier.webp" width="640" height="320" loading="lazy" alt=""><span>Le Chantier</span></li><li><img src="media/ep/chute.webp" width="640" height="320" loading="lazy" alt=""><span>Dernier debout</span></li><li class="dup" aria-hidden="true"><img src="media/ep/tour.webp" width="640" height="320" loading="lazy" alt=""><span>La Tour</span></li><li class="dup" aria-hidden="true"><img src="media/ep/parcours.webp" width="640" height="320" loading="lazy" alt=""><span>Le Parcours</span></li><li class="dup" aria-hidden="true"><img src="media/ep/demenageurs.webp" width="640" height="320" loading="lazy" alt=""><span>Les Déménageurs</span></li><li class="dup" aria-hidden="true"><img src="media/ep/loup.webp" width="640" height="320" loading="lazy" alt=""><span>Le Loup</span></li><li class="dup" aria-hidden="true"><img src="media/ep/couleurs.webp" width="640" height="320" loading="lazy" alt=""><span>Le Damier des couleurs</span></li><li class="dup" aria-hidden="true"><img src="media/ep/bascule.webp" width="640" height="320" loading="lazy" alt=""><span>La Bascule</span></li><li class="dup" aria-hidden="true"><img src="media/ep/millefeuille.webp" width="640" height="320" loading="lazy" alt=""><span>Le Mille-feuille</span></li><li class="dup" aria-hidden="true"><img src="media/ep/balance.webp" width="640" height="320" loading="lazy" alt=""><span>La Balance</span></li><li class="dup" aria-hidden="true"><img src="media/ep/archipel.webp" width="640" height="320" loading="lazy" alt=""><span>L'Archipel</span></li><li class="dup" aria-hidden="true"><img src="media/ep/pont.webp" width="640" height="320" loading="lazy" alt=""><span>La Traversée</span></li><li class="dup" aria-hidden="true"><img src="media/ep/chantier.webp" width="640" height="320" loading="lazy" alt=""><span>Le Chantier</span></li><li class="dup" aria-hidden="true"><img src="media/ep/chute.webp" width="640" height="320" loading="lazy" alt=""><span>Dernier debout</span></li></ul></div>
+  <p class="more"><a class="ghost" href="smash-arena.html#epreuves">Voir les 15 épreuves</a></p>
+</section>
+<section class="band b-paper edge">
+  <div class="wrap">
+    <div class="sh rise"><p class="eyebrow">Le jeu</p><h2>Ce qui t'attend</h2></div>
+    <div class="wall">
+      <article class="bk a k-sky rise"><div class="st" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+        <video class="loop" muted loop playsinline preload="none" poster="media/douze.jpg" data-src="media/douze.mp4" aria-label="Douze jouets en briques alignés avant le départ"></video>
+        <div class="bk-t"><span class="num">12</span><div><h3>joueurs en ligne</h3><p>Tout le monde part ensemble. Un seul garde la couronne.</p></div></div>
+      </article>
+      <article class="bk b ic k-orange rise"><div class="st" aria-hidden="true"><i></i><i></i><i></i><i></i></div><svg class="pic" viewBox="0 0 64 64" aria-hidden="true"><g transform="rotate(-16 32 36)"><rect x="18" y="19" width="10" height="9" rx="2"/><rect x="36" y="19" width="10" height="9" rx="2"/><rect x="11" y="26" width="42" height="24" rx="4"/></g><path d="M7 12l6 5M3 25h7M52 6l-3 7" fill="none"/></svg><h3>De la vraie physique</h3><p>Ça pousse, ça glisse, ça tombe. Jamais deux fois la même partie.</p></article>
+      <article class="bk c k-red rise"><div class="st" aria-hidden="true"><i></i><i></i></div><span class="num">15</span><h3>épreuves</h3><p>Courses, survie, équipes, et une grande finale.</p></article>
+      <article class="bk d k-night rise"><div class="st" aria-hidden="true"><i></i><i></i></div><span class="num">1</span><h3>seul développeur</h3><p>En France, par HugZ.</p></article>
+      <article class="bk e ic k-sea rise"><div class="st" aria-hidden="true"><i></i><i></i><i></i><i></i></div><svg class="pic" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 14V7" fill="none"/><circle cx="32" cy="6" r="3.500"/><rect x="5" y="25" width="7" height="14" rx="3"/><rect x="52" y="25" width="7" height="14" rx="3"/><rect x="11" y="14" width="42" height="36" rx="9"/><circle cx="24" cy="29" r="4.500" fill="#0D1220"/><circle cx="40" cy="29" r="4.500" fill="#0D1220"/><path d="M24 40h16" fill="none"/></svg><h3>Entre amis ou contre des robots</h3><p>En partie privée, ou face à des robots, de Tranquille à Brutal.</p></article>
+      <article class="bk f ic k-gold rise"><div class="st" aria-hidden="true"><i></i><i></i><i></i><i></i></div><svg class="pic" viewBox="0 0 64 64" aria-hidden="true"><path d="M9 47L5 19l15 12 12-20 12 20 15-12-4 28z"/><path d="M9 55h46" fill="none"/></svg><h3>Rien à payer pour gagner</h3><p>Plein de cosmétiques se gagnent en jouant, gratuitement. Les achats ne changent que ton look.</p></article>
+    </div>
+  </div>
+</section>
+<section class="band b-sky edge" id="vestiaire">
+  <div class="wrap locker">
+    <div class="locker-shot"><video class="loop" muted loop playsinline preload="none" poster="media/vestiaire.jpg" data-src="media/vestiaire.mp4" aria-label="Le Vestiaire : les tenues défilent sur un personnage"></video></div>
+    <div class="rise">
+      <p class="eyebrow">Le Vestiaire</p>
+      <h2 class="out">Crée ton style</h2>
+      <p class="lead">Habille ton jouet de la tête aux pieds, puis va tomber avec classe.</p>
+      <ul class="tags"><li>Tenues légendaires</li><li>Visages animés</li><li>Traînées</li><li>Effets de victoire</li></ul>
+      <p class="fair"><svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="12" fill="#FFCD1C"/><path d="M7.500 13.500l3.700 3.700 7.300-8" fill="none" stroke="#0D1220" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Beaucoup de cosmétiques se gagnent gratuitement, en jouant.</b> Les achats ne changent que ton look : rien à payer pour gagner.</span></p>
+    </div>
+  </div>
+</section>
+<section class="band b-dark edge on-dark" id="steam">
+  <div class="steam-clip" aria-hidden="true"><div class="steam-bg" style="background-image:url('media/capsule.jpg')"></div></div>
+  <div class="wrap">
+    <div class="sh rise"><p class="eyebrow">Accès anticipé · Début 2027</p><h2>Bientôt sur Steam</h2></div>
+    <div class="steam rise">
+      <img src="media/capsule.jpg" width="616" height="353" loading="lazy" alt="L'affiche de Smash Arena">
+      <div class="steam-txt">
+        <h3>Smash Arena</h3>
+        <p>Survis au pont de verre, ne bouge plus au feu rouge et pousse tes amis dans le vide. Un party game à physique, jusqu'à 12 joueurs en ligne.</p>
+        <p class="meta">PC · Manette ou clavier · 11 langues</p>
+        <a class="brick" data-cta href="https://store.steampowered.com/app/5608870/Smash_Arena/?utm_source=site&amp;utm_campaign=apercu&amp;utm_content=cadre" target="_blank" rel="noopener">Ajouter à ma liste Steam</a>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="forge on-dark" id="studio" data-sparks>
+  <canvas aria-hidden="true"></canvas>
+  <div class="wrap forge-in">
+    <img class="forge-logo" src="media/baguette-forge.webp" width="1200" height="675" loading="lazy" alt="Baguette Forge : une baguette brûlante posée sur une enclume, frappée au marteau">
+    <div>
+      <h2>Des jeux tout chauds, sortis de la forge.</h2>
+      <p>Baguette Forge est un tout petit studio français. À la forge, il y a <b>HugZ</b>, tout seul, qui tape sur ses jeux jusqu'à ce qu'ils soient bons. Smash Arena est le premier.</p>
+      <p class="oven"><i></i>Prochain jeu : encore au four.</p>
+      <p class="forge-more"><a class="go-link" href="studio.html">Découvrir le studio</a></p>
+      <div class="socials"><a href="https://discord.gg/mAvh6EQCx" target="_blank" rel="noopener">Discord</a><a href="https://www.youtube.com/@SmashArena-1" target="_blank" rel="noopener">YouTube</a><a href="https://www.tiktok.com/@smash.arena1" target="_blank" rel="noopener">TikTok</a><a href="https://x.com/BaguetteForge" target="_blank" rel="noopener">X</a></div>
+      <p class="mail"><span>Une question, une vidéo, un article ?</span> <code id="mail">smasharena@baguetteforge.com</code> <button type="button" class="copy" data-copy="mail">Copier</button></p>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="foot on-dark">
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <a class="brand" href="#haut"><img src="media/baguette-forge-marque.webp" width="62" height="48" alt=""><span>Baguette Forge</span></a>
+        <p>Des jeux tout chauds, sortis de la forge.</p>
+      </div>
+      <div>
+        <h3>Le jeu</h3>
+        <ul>
+          <li><a href="smash-arena.html">Smash Arena</a></li>
+          <li><a href="https://store.steampowered.com/app/5608870/Smash_Arena/?utm_source=site&amp;utm_campaign=apercu&amp;utm_content=pied" target="_blank" rel="noopener">Page Steam</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Le studio</h3>
+        <ul>
+          <li><a href="studio.html">Studio</a></li>
+          <li><a href="presse.html">Presse</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Suivre</h3>
+        <ul>
+        <li><a href="https://discord.gg/mAvh6EQCx" target="_blank" rel="noopener">Discord</a></li>
+        <li><a href="https://www.youtube.com/@SmashArena-1" target="_blank" rel="noopener">YouTube</a></li>
+        <li><a href="https://www.tiktok.com/@smash.arena1" target="_blank" rel="noopener">TikTok</a></li>
+        <li><a href="https://x.com/BaguetteForge" target="_blank" rel="noopener">X</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-end">
+      <span>© 2026 Baguette Forge</span>
+      <ul>
+        <li><a href="mentions-legales.html">Mentions légales</a></li>
+        <li><a href="vie-privee.html">Vie privée</a></li>
+      </ul>
+      <span>Steam est une marque de Valve Corporation.</span>
+    </div>
+  </div>
+</footer>
+<div class="stick" id="stick"><a class="brick" href="https://store.steampowered.com/app/5608870/Smash_Arena/?utm_source=site&amp;utm_campaign=apercu&amp;utm_content=colle" target="_blank" rel="noopener">Wishlist sur Steam</a></div>
+<div class="toast" id="toast" role="status" hidden></div>
+<script src="assets/site.js" defer></script>
+</body>
+</html>

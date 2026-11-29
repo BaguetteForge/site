@@ -1,0 +1,7 @@
+# fabriqués par build.py pour l'aperçu privé, pas pour le site
+apercu/
+accueil-baguette-forge.html
+# captures de vérification
+work/
+__pycache__/
+node_modules/
