@@ -21,16 +21,17 @@ Le site de Baguette Forge, le studio de Smash Arena : https://baguetteforge.com
 ## Réglages dans build.py
 
 - `OUVERT` : `False` tant que le site n'est pas ouvert au public (les moteurs de recherche ne le listent pas). `True` le jour de l'ouverture.
-- `CAMPAIGN` : l'étiquette des liens Steam (`utm_campaign`).
-- `DOMAIN` : le nom de domaine.
 - `DOMAINE_BRANCHE` : `True` écrit `docs/CNAME`. GitHub Pages sert alors le site sur le nom de domaine.
+- `EDITEUR` : `'particulier'` (page légale sans nom affiché) ou `'entreprise'` (mentions complètes, à remplir dans la fonction `legal`).
+- `CAMPAIGN` : l'étiquette des liens Steam (`utm_campaign`).
+- `YOUTUBE` : vide tant que la bande-annonce est un fichier du site.
+- `DOMAIN` : le nom de domaine.
 
-## À faire avant l'ouverture
+## À faire plus tard
 
-- Mentions légales : nom, adresse, SIRET, téléphone, directeur de la publication.
-- Vie privée : l'outil de comptage sans cookie.
+- Quand la micro-entreprise existe : `EDITEUR = 'entreprise'`, puis remplir nom, adresse, SIRET, téléphone et directeur de la publication.
 - Bande-annonce : la vidéo YouTube au clic, à la place du fichier local.
-- Le vrai nom de campagne Steam, puis `OUVERT = True`.
+- Si le site compte un jour ses visites : un outil sans cookie, et le dire sur la page Vie privée.
 
 ## Droits
 

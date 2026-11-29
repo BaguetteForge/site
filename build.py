@@ -13,11 +13,13 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(ROOT, 'src'))
 
 STEAM = 'https://store.steampowered.com/app/5608870/Smash_Arena/'
-CAMPAIGN = 'apercu'            # à changer le jour de la mise en ligne
+CAMPAIGN = 'site-v1'           # l'étiquette utm_campaign des liens Steam
 DOMAIN = 'https://baguetteforge.com'
 OUT = 'docs'                   # le dossier que GitHub Pages sert
 OUVERT = False                 # False : le site demande aux moteurs de recherche de ne pas le lister. True le jour de l'ouverture.
 DOMAINE_BRANCHE = False        # True : écrit docs/CNAME, GitHub Pages sert alors le site sur le nom de domaine
+EDITEUR = 'particulier'        # 'particulier' : édité par un particulier, sans nom affiché. 'entreprise' : mentions complètes.
+YOUTUBE = ''                   # l'adresse YouTube de la bande-annonce, quand elle se lancera au clic. Vide : le fichier du site.
 MAIL = 'smasharena@baguetteforge.com'
 SOCIAL = [
     ('Discord', 'https://discord.gg/mAvh6EQCx'),
@@ -955,16 +957,16 @@ def draft_note(c, fr, en):
 def legal(c):
     t = c.t
     td = todo(c)
-    main = strip(f'''
-<section class="phead slim on-dark" id="haut">
-  <div class="wrap">
-    <h1 class="out">{t('Mentions légales', 'Legal notice')}</h1>
-  </div>
-</section>
-
-<section class="band b-paper">
-  <div class="wrap">
-    {draft_note(c, "Cette page sera complétée quand la micro-entreprise sera créée. Le site ne doit pas ouvrir au public avec des cases vides.",
+    if EDITEUR == 'particulier':
+        who = f'''<div class="prose">
+      <h2>{t('Qui édite ce site', 'Who publishes this site')}</h2>
+      <p>{t("Ce site est édité par HugZ, un particulier, à titre non professionnel. Baguette Forge n'est pas encore une entreprise, et ce site ne vend rien.",
+            'This site is published by HugZ, a private individual, on a non-professional basis. Baguette Forge is not a registered business yet, and this site sells nothing.')}</p>
+      <p>{t("Comme la loi le permet à un particulier (article 1-1 de la loi du 21 juin 2004), son nom et son adresse ne sont pas affichés ici.",
+            'As French law allows for a private individual (article 1-1 of the law of 21 June 2004), their name and address are not shown here.')}</p>
+      <p>{t('Pour lui écrire :', 'Contact:')} {MAIL}</p>'''
+    else:
+        who = f'''{draft_note(c, "Cette page sera complétée quand la micro-entreprise sera créée. Le site ne doit pas ouvrir au public avec des cases vides.",
                    'This page will be completed once the business is registered. The site must not open to the public with empty fields.')}
     <div class="prose">
       <h2>{t('Qui édite ce site', 'Who publishes this site')}</h2>
@@ -976,7 +978,17 @@ def legal(c):
         <dt>{t('Mail', 'Email')}</dt><dd>{MAIL}</dd>
         <dt>{t('Téléphone', 'Phone')}</dt><dd>{td}</dd>
         <dt>{t('Directeur de la publication', 'Publication director')}</dt><dd>{td}</dd>
-      </dl>
+      </dl>'''
+    main = strip(f'''
+<section class="phead slim on-dark" id="haut">
+  <div class="wrap">
+    <h1 class="out">{t('Mentions légales', 'Legal notice')}</h1>
+  </div>
+</section>
+
+<section class="band b-paper">
+  <div class="wrap">
+    {who}
       <h2>{t('Qui héberge ce site', 'Who hosts this site')}</h2>
       <p>GitHub Pages, {t('un service de', 'a service of')} GitHub, Inc.</p>
       <p>88 Colin P. Kelly Jr. St., San Francisco, CA 94107, {t('États-Unis', 'United States')}</p>
@@ -1011,22 +1023,20 @@ def privacy(c):
 
 <section class="band b-paper">
   <div class="wrap">
-    {draft_note(c, "Cette page décrit le vrai site, tel qu'il est prévu. Une case reste à remplir avant l'ouverture.",
-                   'This page describes the real site as planned. One field remains to be filled in before launch.')}
     <div class="prose">
       <h2>{t('En bref', 'In short')}</h2>
       <p>{t('Ce site ne pose aucun cookie. Pas de pub, pas de pisteur, pas de compte à créer.', 'This site sets no cookies. No ads, no trackers, no account to create.')}</p>
       <p>{t('Les images, les vidéos et les polices viennent du site lui-même.', 'Images, videos and fonts are served by the site itself.')}</p>
       <h2>{t('Ce que le site compte', 'What the site counts')}</h2>
-      <p>{t("Pour savoir combien de personnes passent, le site compte les visites. Il le fait sans cookie, et sans te reconnaître d'une visite à l'autre.", 'To know how many people drop by, the site counts visits. It does so without cookies, and without recognising you from one visit to the next.')}</p>
-      <p>{t("L'outil utilisé :", 'The tool used:')} {td}</p>
+      <p>{t("Pour l'instant, le site ne compte pas ses visites.", 'For now, the site does not count its visits.')}</p>
+      <p>{t("S'il le fait un jour, ce sera sans cookie, et sans te reconnaître d'une visite à l'autre. Cette page le dira.", 'If it does one day, it will be without cookies, and without recognising you from one visit to the next. This page will say so.')}</p>
       <h2>{t("Ce que garde l'hébergeur", 'What the host keeps')}</h2>
       <p>{t("Comme pour tout site, l'hébergeur enregistre des journaux techniques (adresse IP, date, page demandée). Ils servent à la sécurité.", 'As with any website, the host records technical logs (IP address, date, page requested). They are used for security.')}</p>
       <p>{t("L'hébergeur est GitHub Pages, un service de GitHub, Inc., aux États-Unis. Ces journaux peuvent donc être gardés là-bas.", 'The host is GitHub Pages, a service of GitHub, Inc., in the United States. These logs may therefore be kept there.')}</p>
       <h2>{t('Les boutons Steam', 'The Steam buttons')}</h2>
       <p>{t("Les liens vers Steam portent une petite étiquette (par exemple « utm_source=site »). Elle dit à Steam que la visite vient de ce site. Elle ne dit pas qui tu es.", 'Links to Steam carry a small tag (for example "utm_source=site"). It tells Steam the visit comes from this site. It does not say who you are.')}</p>
       <h2>{t('La bande-annonce', 'The trailer')}</h2>
-      <p>{t("La vidéo YouTube ne se charge que si tu cliques dessus. Avant le clic, YouTube ne reçoit rien.", 'The YouTube video only loads if you click on it. Before the click, YouTube receives nothing.')}</p>
+      <p>{t("La vidéo YouTube ne se charge que si tu cliques dessus. Avant le clic, YouTube ne reçoit rien.", 'The YouTube video only loads if you click on it. Before the click, YouTube receives nothing.') if YOUTUBE else t("La bande-annonce est un fichier du site. Elle ne vient pas de YouTube.", 'The trailer is a file served by the site. It does not come from YouTube.')}</p>
       <h2>{t('Les autres sites', 'Other sites')}</h2>
       <p>{t("Steam, Discord, YouTube, TikTok et X ont leurs propres règles. Elles s'appliquent dès que tu cliques sur un lien vers eux.", 'Steam, Discord, YouTube, TikTok and X have their own rules. They apply as soon as you click a link to them.')}</p>
       <h2>{t('Si tu nous écris', 'If you write to us')}</h2>
