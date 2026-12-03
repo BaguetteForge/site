@@ -22,7 +22,7 @@ EDITEUR = 'particulier'        # 'particulier' : édité par un particulier, san
 YOUTUBE = ''                   # l'adresse YouTube de la bande-annonce, quand elle se lancera au clic. Vide : le fichier du site.
 MAIL = 'smasharena@baguetteforge.com'
 SOCIAL = [
-    ('Discord', 'https://discord.gg/mAvh6EQCx'),
+    ('Discord', 'https://discord.gg/RAGFC8N2cF'),
     ('YouTube', 'https://www.youtube.com/@SmashArena-1'),
     ('TikTok', 'https://www.tiktok.com/@smash.arena1'),
     ('X', 'https://x.com/BaguetteForge'),
