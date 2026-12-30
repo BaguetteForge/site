@@ -77,15 +77,51 @@
     loops.forEach(function(v){ arm(v); v.play(); });
   }
 
-  /* --- la bande-annonce : rien ne se charge avant le clic --- */
+  /* --- les cartes d'épreuves : le jeu bouge sous la souris, ou au milieu de l'écran sur téléphone --- */
+  var cards = $$('.ep-v[data-clip]');
+  if (cards.length && !calm && !saver) {
+    var showClip = function(b){
+      var v = $('video', b);
+      if (!v) {
+        v = document.createElement('video');
+        v.muted = true; v.loop = true; v.playsInline = true; v.setAttribute('playsinline', ''); v.setAttribute('aria-hidden', 'true'); v.tabIndex = -1;
+        v.addEventListener('playing', function(){ if (b.want) b.classList.add('on'); });
+        v.src = b.getAttribute('data-clip'); b.appendChild(v);
+      }
+      b.want = true;
+      var p = v.play(); if (p && p.catch) p.catch(function(){});
+      if (v.readyState > 2) b.classList.add('on');
+    };
+    var hideClip = function(b){
+      var v = $('video', b); b.want = false; b.classList.remove('on');
+      if (v) { v.pause(); setTimeout(function(){ if (!b.want) { try { v.currentTime = 0; } catch (e) {} } }, 200); }
+    };
+    if (window.matchMedia && matchMedia('(hover:hover) and (pointer:fine)').matches) {
+      cards.forEach(function(b){
+        var card = b.parentNode;
+        card.addEventListener('mouseenter', function(){ showClip(b); });
+        card.addEventListener('mouseleave', function(){ hideClip(b); });
+      });
+    } else if (hasIO) {
+      var eo = new IntersectionObserver(function(es){
+        es.forEach(function(e){ if (e.isIntersecting) showClip(e.target); else if (e.target.want) hideClip(e.target); });
+      }, {rootMargin:'-36% 0px -36% 0px', threshold:0});
+      cards.forEach(function(b){ eo.observe(b); });
+    }
+  }
+
+  /* --- la bande-annonce : rien ne se charge avant le clic, et elle part avec le son --- */
   var tbox = $('#trailer'), tplay = $('#trailer-play');
   function playTrailer(){
     if (!tbox || $('video', tbox)) { var old = tbox && $('video', tbox); if (old) old.play(); return; }
     var v = document.createElement('video');
-    v.controls = true; v.playsInline = true; v.muted = true;
-    v.poster = tbox.getAttribute('data-poster'); v.src = tbox.getAttribute('data-src');
+    var small = tbox.getAttribute('data-sm');
+    v.controls = true; v.playsInline = true; v.volume = 0.7;
+    v.poster = tbox.getAttribute('data-poster');
+    v.src = small && (saver || Math.min(window.innerWidth, window.innerHeight) < 600) ? small : tbox.getAttribute('data-src');
     tbox.textContent = ''; tbox.appendChild(v);
-    var p = v.play(); if (p && p.catch) p.catch(function(){});
+    /* si le navigateur refuse le son au départ, on lance sans le son : le bouton du lecteur le remet */
+    var p = v.play(); if (p && p.catch) p.catch(function(){ v.muted = true; var q = v.play(); if (q && q.catch) q.catch(function(){}); });
   }
   if (tplay) tplay.addEventListener('click', playTrailer);
   $$('[data-trailer]').forEach(function(a){

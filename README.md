@@ -8,7 +8,9 @@ Le site de Baguette Forge, le studio de Smash Arena : https://baguetteforge.com
 - `docs/media/` : les images et les vidéos. Elles vivent seulement ici.
 - `build.py` : tous les textes, en français et en anglais, une fonction par page.
 - `src/` : le style (`site.css`), le script (`site.js`), les polices et l'icône.
-- `outils/` : les scripts de vérification (captures ordi et téléphone avec Playwright).
+- `outils/medias.py` : découpe les extraits, les cartes des épreuves, les captures et le dossier de presse à partir des vidéos et des images sources (elles ne sont pas dans le dépôt).
+- `outils/verif.js` : vérifie toutes les pages sur ordi et téléphone. Lancer d'abord `python3 -m http.server 8765 -d docs`, puis `node outils/verif.js`.
+- `outils/shot.js` : fait les captures des pages, ordi et téléphone.
 
 ## Changer le site
 
@@ -24,13 +26,12 @@ Le site de Baguette Forge, le studio de Smash Arena : https://baguetteforge.com
 - `DOMAINE_BRANCHE` : `True` écrit `docs/CNAME`. GitHub Pages sert alors le site sur le nom de domaine.
 - `EDITEUR` : `'particulier'` (page légale sans nom affiché) ou `'entreprise'` (mentions complètes, à remplir dans la fonction `legal`).
 - `CAMPAIGN` : l'étiquette des liens Steam (`utm_campaign`).
-- `YOUTUBE` : vide tant que la bande-annonce est un fichier du site.
+- `YOUTUBE` : vide tant que la bande-annonce est un fichier du site (`bande-annonce-fr.mp4` et `-en.mp4`, avec le son, et une version légère `-480` pour les téléphones).
 - `DOMAIN` : le nom de domaine.
 
 ## À faire plus tard
 
 - Quand la micro-entreprise existe : `EDITEUR = 'entreprise'`, puis remplir nom, adresse, SIRET, téléphone et directeur de la publication.
-- Bande-annonce : la vidéo YouTube au clic, à la place du fichier local.
 - Si le site compte un jour ses visites : un outil sans cookie, et le dire sur la page Vie privée.
 
 ## Droits

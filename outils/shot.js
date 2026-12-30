@@ -1,4 +1,4 @@
-// node outils/shot.js <fichier.html> <nom> [sélecteur...] : captures ordi + téléphone (page entière, haut, et chaque sélecteur)
+// node outils/shot.js <fichier.html ou adresse> <nom> [sélecteur...] : captures ordi + téléphone (page entière, haut, et chaque sélecteur)
 const { chromium } = require('playwright');
 const path = require('path');
 (async () => {
@@ -10,7 +10,7 @@ const path = require('path');
     const page = await ctx.newPage();
     const errs=[]; page.on('console',m=>{ if(m.type()==='error') errs.push(m.text()); }); page.on('pageerror',e=>errs.push('PAGEERR '+e.message));
     page.on('requestfailed',r=>errs.push('FAIL '+r.url()+' '+(r.failure()&&r.failure().errorText)));
-    await page.goto('file://'+path.resolve(file),{waitUntil:'load'});
+    await page.goto(/^http/.test(file) ? file : 'file://'+path.resolve(file),{waitUntil:'load'});
     await page.waitForTimeout(1500);
     await page.screenshot({path:`work/${name}-${dev}-top.png`});
     // on descend toute la page pour charger les images paresseuses

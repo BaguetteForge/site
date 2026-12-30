@@ -13,7 +13,7 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(ROOT, 'src'))
 
 STEAM = 'https://store.steampowered.com/app/5608870/Smash_Arena/'
-CAMPAIGN = 'site-v1'           # l'étiquette utm_campaign des liens Steam
+CAMPAIGN = 'site-v2'           # l'étiquette utm_campaign des liens Steam
 DOMAIN = 'https://baguetteforge.com'
 OUT = 'docs'                   # le dossier que GitHub Pages sert
 OUVERT = True                  # False : le site demande aux moteurs de recherche de ne pas le lister. True le jour de l'ouverture.
@@ -66,6 +66,16 @@ EPREUVES = [
     ('pont', 'La Traversée', 'The Crossing'),
     ('chantier', 'Le Chantier', 'The Building Site'),
     ('chute', 'Dernier debout', 'Last One Standing'),
+]
+
+# les 3 finales de L'Archipel : (image, noms, règles), tirées des textes du jeu
+FINALES = [
+    ('duel', 'Le Duel des canons', 'The Cannon Duel',
+     'Chacun sa dalle et son canon. Démolis celles des autres.', 'Everyone gets a slab and a cannon. Wreck the other slabs.'),
+    ('bombe', 'La Bombe', 'The Bomb',
+     'Passe-la vite : quand elle explose, celui qui la tient est éliminé.', 'Pass it on fast: when it blows, whoever holds it is out.'),
+    ('danse', 'La Danse', 'The Dance',
+     "Suis les flèches en rythme. Trop de ratés, et ta dalle s'ouvre.", 'Follow the arrows to the beat. Miss too many and your slab opens.'),
 ]
 
 PAGES = {}      # clé -> fonction(c) -> dict(title, desc, main, hero)
@@ -276,8 +286,8 @@ def steam_band(c, pos='cadre', edge=True):
         edge=' edge' if edge else '', cap=c.m('capsule.jpg'),
         sh=sh(t('Accès anticipé · Début 2027', 'Early Access · Early 2027'), t('Bientôt sur Steam', 'Coming soon to Steam')),
         alt=t("L'affiche de Smash Arena", 'The Smash Arena key art'),
-        p=t('Survis au pont de verre, ne bouge plus au feu rouge et pousse tes amis dans le vide. Un party game à physique, jusqu\'à 12 joueurs en ligne.',
-            'Survive the Glass Bridge, freeze on Red Light and shove your friends off the edge. A physics party game for up to 12 players online.'),
+        p=t('Survis au pont de verre, ne bouge plus au feu rouge et fais tomber les autres. Un party game multijoueur en ligne, jusqu\'à 12 joueurs.',
+            'Survive the Glass Bridge, freeze on Red Light and knock the others off. An online multiplayer party game for up to 12 players.'),
         meta=t('PC · Manette ou clavier · 11 langues', 'PC · Controller or keyboard · 11 languages'),
         url=c.steam(pos), cta=t('Ajouter à ma liste Steam', 'Add to your Steam wishlist')))
 
@@ -322,12 +332,7 @@ def home(c):
 <section class="band b-light" id="jeu">
   <div class="wrap">
     %(sh_trailer)s
-    <div class="trailer-wrap rise" id="bande-annonce">
-      <div class="trailer" id="trailer" data-src="%(tr_src)s" data-poster="%(tr_poster)s">
-        <img src="%(tr_poster)s" width="1280" height="720" loading="lazy" alt="%(tr_alt)s">
-        <button type="button" class="play" id="trailer-play">%(play)s<span class="sr">%(tr_play)s</span></button>
-      </div>
-    </div>
+    %(trailer)s
   </div>
 </section>
 
@@ -350,12 +355,12 @@ def home(c):
     %(sh_wall)s
     <div class="wall">
       <article class="bk a k-sky rise">%(st4)s
-        <video class="loop" muted loop playsinline preload="none" poster="%(douze_jpg)s" data-src="%(douze_mp4)s" aria-label="%(douze_alt)s"></video>
+        <img src="%(douze_jpg)s" width="1200" height="675" loading="lazy" alt="%(douze_alt)s">
         <div class="bk-t"><span class="num">12</span><div><h3>%(a_h)s</h3><p>%(a_p)s</p></div></div>
       </article>
       <article class="bk b ic k-orange rise">%(st4)s%(ic_b)s<h3>%(b_h)s</h3><p>%(b_p)s</p></article>
       <article class="bk c k-red rise">%(st2)s<span class="num">15</span><h3>%(c_h)s</h3><p>%(c_p)s</p></article>
-      <article class="bk d k-night rise">%(st2)s<span class="num">1</span><h3>%(d_h)s</h3><p>%(d_p)s</p></article>
+      <article class="bk d k-night rise">%(st2)s<span class="num">3</span><h3>%(d_h)s</h3><p>%(d_p)s</p></article>
       <article class="bk e ic k-sea rise">%(st4)s%(ic_e)s<h3>%(e_h)s</h3><p>%(e_p)s</p></article>
       <article class="bk f ic k-gold rise">%(st4)s%(ic_f)s<h3>%(f_h)s</h3><p>%(f_p)s</p></article>
     </div>
@@ -381,17 +386,15 @@ def home(c):
   </div>
 </section>''' % dict(
         poster=c.m('hero-poster.jpg'), v720=c.m('hero-720.mp4'), v480=c.m('hero-480.mp4'), logo=c.m('logo-smash-arena.webp'),
-        say1=t('12 joueurs. 15 épreuves.', '12 players. 15 challenges.'), say2=t('1 seule couronne.', 'Only 1 crown.'),
+        say1=t('12 joueurs. 15 épreuves.', '12 players. 15 trials.'), say2=t('1 seule couronne.', 'Only 1 crown.'),
         steam_haut=c.steam('haut'), cta=t('Ajouter à ma liste Steam', 'Add to your Steam wishlist'),
         play=PLAY, watch=t('Voir la bande-annonce', 'Watch the trailer'),
         when=t('Accès anticipé · Début 2027 · PC', 'Early Access · Early 2027 · PC'),
         pause=t('Mettre la vidéo en pause', 'Pause the video'),
         tick_label=t('Le jeu en quelques mots', 'The game in a few words'), ticker=ticker,
         sh_trailer=sh(t('Bande-annonce', 'Trailer'), t('Regarde, tu vas comprendre', "Watch, you'll get it")),
-        tr_src=c.m('bande-annonce.mp4'), tr_poster=c.m('bande-annonce.jpg'),
-        tr_alt=t('Le gagnant sur le podium, sous les confettis', 'The winner on the podium, under the confetti'),
-        tr_play=t('Lancer la bande-annonce', 'Play the trailer'),
-        sh_ep=sh(t('15 épreuves', '15 challenges'), t('Chaque manche, une nouvelle chute', 'Every round, a new way to fall'), out=True),
+        trailer=trailer_block(c),
+        sh_ep=sh(t('15 épreuves', '15 trials'), t('Chaque manche, une nouvelle chute', 'Every round, a new way to fall'), out=True),
         clip1=clip('verre', t('Le Pont de verre', 'The Glass Bridge'),
                    t('Un joueur passe à travers une dalle de verre', 'A player falls through a glass tile')),
         clip2=clip('balai', t('Le Balai', 'The Sweeper'),
@@ -400,45 +403,36 @@ def home(c):
                    t('Le robot du feu rouge vise un joueur qui a bougé', 'The Red Light robot aims at a player who moved')),
         reel_head=t('Et 12 autres pour te faire tomber', 'And 12 more to knock you down'),
         reel=ep(False) + ep(True),
-        more=('<p class="more"><a class="ghost" href="%s#epreuves">%s</a></p>' % (more, t('Voir les 15 épreuves', 'See all 15 challenges'))) if more else '',
+        more=('<p class="more"><a class="ghost" href="%s#epreuves">%s</a></p>' % (more, t('Voir les 15 épreuves', 'See all 15 trials'))) if more else '',
         sh_wall=sh(t('Le jeu', 'The game'), t("Ce qui t'attend", 'What awaits you')),
         st4=studs(4), st2=studs(2), ic_b=IC_BRICK, ic_e=IC_BOT, ic_f=IC_CROWN,
-        douze_jpg=c.m('douze.jpg'), douze_mp4=c.m('douze.mp4'),
-        douze_alt=t('Douze jouets en briques alignés avant le départ', 'Twelve brick toys lined up before the start'),
+        douze_jpg=c.m('douze.jpg'),
+        douze_alt=t('Le salon du jeu : douze personnages prêts à partir', 'The game lobby: twelve characters ready to go'),
         a_h=t('joueurs en ligne', 'players online'),
         a_p=t('Tout le monde part ensemble. Un seul garde la couronne.', 'Everyone starts together. Only one keeps the crown.'),
         b_h=t('De la vraie physique', 'Real physics'),
         b_p=t('Ça pousse, ça glisse, ça tombe. Jamais deux fois la même partie.', 'Shove, slip, fall. No two games are ever the same.'),
-        c_h=t('épreuves', 'challenges'),
-        c_p=t('Courses, survie, équipes, et une grande finale.', 'Races, survival, teams, and a grand finale.'),
-        d_h=t('seul développeur', 'solo developer'), d_p=t('En France, par HugZ.', 'In France, by HugZ.'),
-        e_h=t('Entre amis ou contre des robots', 'With friends or against bots'),
-        e_p=t('En partie privée, ou face à des robots, de Tranquille à Brutal.', 'In private games, or against bots, from Easy to Brutal.'),
+        c_h=t('épreuves', 'trials'),
+        c_p=t('Des courses, de la survie, et des équipes.', 'Races, survival, and teams.'),
+        d_h=t('finales', 'finales'), d_p=t('Un duel de canons, une bombe, une danse.', 'A cannon duel, a bomb, a dance.'),
+        e_h=t('En ligne, ou contre des robots', 'Online, or against bots'),
+        e_p=t('Crée ta partie ou rejoins-en une. Ou entraîne-toi, de Tranquille à Brutal.', 'Host a game or join one. Or train against bots, from Easy to Brutal.'),
         f_h=t('Rien à payer pour gagner', 'Nothing to pay to win'),
         f_p=t('Plein de cosmétiques se gagnent en jouant, gratuitement. Les achats ne changent que ton look.',
               'Lots of cosmetics are earned for free, just by playing. Purchases only change your look.'),
-        vest_jpg=c.m('vestiaire.jpg'), vest_mp4=c.m('vestiaire.mp4'),
-        vest_alt=t('Le Vestiaire : les tenues défilent sur un personnage', 'The Locker Room: outfits cycle on a character'),
-        l_eye=t('Le Vestiaire', 'The Locker Room'), l_h=t('Crée ton style', 'Create your style'),
-        l_p=t('Habille ton jouet de la tête aux pieds, puis va tomber avec classe.', 'Dress your toy from head to toe, then go fall in style.'),
-        tags=''.join('<li>%s</li>' % x for x in t(['Tenues légendaires', 'Visages animés', 'Traînées', 'Effets de victoire'],
-                                                 ['Legendary outfits', 'Animated faces', 'Trails', 'Victory effects'])),
-        check=CHECK,
-        fair_b=t('Beaucoup de cosmétiques se gagnent gratuitement, en jouant.', 'Lots of cosmetics are earned for free, just by playing.'),
-        fair=t('Les achats ne changent que ton look : rien à payer pour gagner.', 'Purchases only change your look: nothing to pay to win.'),
         steam=steam_band(c), locker=locker_band(c), studio_more=c.a('studio', t('Découvrir le studio', 'Discover the studio'), cls='go-link') if c.path('studio') else '',
         forge_logo=c.m('baguette-forge.webp'),
         forge_alt=t('Baguette Forge : une baguette brûlante posée sur une enclume, frappée au marteau',
                     'Baguette Forge: a red-hot baguette on an anvil, struck by a hammer'),
         slogan=t('Des jeux tout chauds, sortis de la forge.', 'Games served hot from the forge.'),
-        forge_p=t('Baguette Forge est un tout petit studio français. À la forge, il y a <b>HugZ</b>, tout seul, qui tape sur ses jeux jusqu\'à ce qu\'ils soient bons. Smash Arena est le premier.',
-                  'Baguette Forge is a tiny French studio. At the forge there is <b>HugZ</b>, on his own, hammering on his games until they are good. Smash Arena is the first one.'),
+        forge_p=t('Baguette Forge est un tout petit studio français. À la forge, il y a <b>HugZ</b>, qui tape sur ses jeux jusqu\'à ce qu\'ils soient bons. Smash Arena est le premier.',
+                  'Baguette Forge is a tiny French studio. At the forge there is <b>HugZ</b>, hammering on every game until it is good. Smash Arena is the first one.'),
         oven=t('Prochain jeu : encore au four.', 'Next game: still in the oven.'),
         socials=socials(c), mail=mail_line(c)))
     return dict(
-        title=t('Smash Arena, le party game de Baguette Forge', 'Smash Arena, the party game by Baguette Forge'),
-        desc=t('Baguette Forge est un petit studio français de jeux vidéo. Son premier jeu : Smash Arena, un party game à physique jusqu\'à 12 joueurs en ligne. Bientôt sur Steam.',
-               'Baguette Forge is a small French game studio. Its first game: Smash Arena, a physics party game for up to 12 players online. Coming soon to Steam.'),
+        title=t('Smash Arena, le party game en ligne de Baguette Forge', 'Smash Arena, the online party game by Baguette Forge'),
+        desc=t('Baguette Forge est un petit studio français de jeux vidéo. Son premier jeu : Smash Arena, un party game multijoueur en ligne, jusqu\'à 12 joueurs. Bientôt sur Steam.',
+               'Baguette Forge is a small French game studio. Its first game: Smash Arena, an online multiplayer party game for up to 12 players. Coming soon to Steam.'),
         main=main, hero=True)
 
 
@@ -463,15 +457,20 @@ RULES = {
     'chute': ('Les dalles rougissent, puis tombent. Reste le dernier debout.', 'Slabs turn red, then fall. Be the last one standing.'),
 }
 
+# les 12 captures de la page du jeu (outils/medias.py en fabrique 20 pour le kit presse, dans le même ordre)
 SHOTS = [
-    ('01-parcours-boules', 'Le Parcours : des boules géantes dévalent les marches', 'The Obstacle Course: giant balls roll down the steps'),
-    ('02-feu-rouge-robot', 'Feu rouge, feu vert : le robot vise un joueur', 'Red Light, Green Light: the robot aims at a player'),
-    ('03-pont-de-verre', 'Le Pont de verre : un joueur saute sur une dalle', 'The Glass Bridge: a player jumps onto a tile'),
-    ('04-podium-couronne', 'Le podium, sous les confettis', 'The podium, under the confetti'),
-    ('05-demenageurs', 'Les Déménageurs : deux joueurs portent une brique', 'The Movers: two players carry a brick'),
-    ('06-vestiaire-anglais', 'Le Vestiaire : une tenue légendaire', 'The Locker Room: a legendary outfit'),
-    ('07-balai', 'Le Balai : la barre fauche les joueurs', 'The Sweeper: the bar mows the players down'),
-    ('08-tour-gant', 'La Tour : un gant de boxe sort du mur', 'The Tower: a boxing glove pops out of the wall'),
+    ('01-traversee', 'La Traversée : quatre joueurs courent sur le pont', 'The Crossing: four players run along the bridge'),
+    ('02-loup', 'Le Loup : une dalle bascule sous un joueur', 'The Wolf: a slab tips over under a player'),
+    ('03-pont-de-verre', 'Le Pont de verre : une dalle éclate juste derrière', 'The Glass Bridge: a tile shatters right behind'),
+    ('04-demenageurs', 'Les Déménageurs : toute une équipe porte une brique', 'The Movers: a whole team carries a brick'),
+    ('05-balai', 'Le Balai : la barre arrive dans le dos', 'The Sweeper: the bar comes from behind'),
+    ('06-salon-12-joueurs', 'Le salon : 12 joueurs prêts à partir', 'The lobby: 12 players ready to go'),
+    ('07-finale-bombe', 'La Bombe : deux finalistes face à face', 'The Bomb: two finalists face to face'),
+    ('08-feu-rouge', 'Feu rouge, feu vert : le laser a trouvé un joueur', 'Red Light, Green Light: the laser found a player'),
+    ('09-parcours', 'Le Parcours : des rouleaux géants se balancent', 'The Obstacle Course: giant rollers swing across'),
+    ('10-vestiaire', 'Le Vestiaire : trois tenues gardées de côté', 'The Locker Room: three saved outfits'),
+    ('11-finale-danse', 'La Danse : huit finalistes sur scène', 'The Dance: eight finalists on stage'),
+    ('12-podium', 'Le podium, sous les confettis', 'The podium, under the confetti'),
 ]
 
 IC_CHAT = '<svg class="ico" viewBox="0 0 64 64" aria-hidden="true"><path d="M8 12h48a4 4 0 0 1 4 4v26a4 4 0 0 1-4 4H30L16 58V46H8a4 4 0 0 1-4-4V16a4 4 0 0 1 4-4z"/><path d="M18 24h28M18 34h18" fill="none"/></svg>'
@@ -483,10 +482,8 @@ IC_EAR = '<svg class="ico" viewBox="0 0 64 64" aria-hidden="true"><path d="M8 12
 
 
 def ticker_run(c):
-    tick = c.t(['12 joueurs en ligne', '15 épreuves', '1 seule couronne', 'De la vraie physique',
-                'Entre amis ou contre des robots', 'Manette ou clavier', '11 langues'],
-               ['12 players online', '15 challenges', 'Only 1 crown', 'Real physics',
-                'With friends or against bots', 'Controller or keyboard', '11 languages'])
+    tick = c.t(['Multijoueur en ligne', "Jusqu'à 12 joueurs", '15 épreuves', '3 finales', '1 seule couronne', 'De la vraie physique', 'Manette ou clavier', '11 langues'],
+               ['Online multiplayer', 'Up to 12 players', '15 trials', '3 finales', 'Only 1 crown', 'Real physics', 'Controller or keyboard', '11 languages'])
     return ''.join('<span>%s</span>' % x for x in tick * 2) + \
         ''.join('<span class="dup" aria-hidden="true">%s</span>' % x for x in tick * 2)
 
@@ -500,8 +497,8 @@ def trailer_block(c):
     t = c.t
     return strip(f'''
     <div class="trailer-wrap rise" id="bande-annonce">
-      <div class="trailer" id="trailer" data-src="{c.m('bande-annonce.mp4')}" data-poster="{c.m('bande-annonce.jpg')}">
-        <img src="{c.m('bande-annonce.jpg')}" width="1280" height="720" loading="lazy" alt="{t('Le gagnant sur le podium, sous les confettis', 'The winner on the podium, under the confetti')}">
+      <div class="trailer" id="trailer" data-src="{c.m('bande-annonce-%s.mp4' % c.lang)}" data-sm="{c.m('bande-annonce-%s-480.mp4' % c.lang)}" data-poster="{c.m('bande-annonce.jpg')}">
+        <img src="{c.m('bande-annonce.jpg')}" width="1280" height="720" loading="lazy" alt="{t('La finale de la Bombe : deux joueurs sous une bombe géante', 'The Bomb finale: two players under a giant bomb')}">
         <button type="button" class="play" id="trailer-play">{PLAY}<span class="sr">{t('Lancer la bande-annonce', 'Play the trailer')}</span></button>
       </div>
     </div>''')
@@ -509,8 +506,8 @@ def trailer_block(c):
 
 def locker_band(c):
     t = c.t
-    tags = ''.join('<li>%s</li>' % x for x in t(['Tenues légendaires', 'Visages animés', 'Traînées', 'Effets de victoire'],
-                                                ['Legendary outfits', 'Animated faces', 'Trails', 'Victory effects']))
+    tags = ''.join('<li>%s</li>' % x for x in t(['Tenues légendaires', 'Visages animés', 'Traînées', 'Effets de victoire', '12 gestes à gagner'],
+                                                ['Legendary outfits', 'Animated faces', 'Trails', 'Victory effects', '12 gestures to earn']))
     return strip(f'''
 <section class="band b-sky edge" id="vestiaire">
   <div class="wrap locker">
@@ -518,7 +515,7 @@ def locker_band(c):
     <div class="rise">
       <p class="eyebrow">{t('Le Vestiaire', 'The Locker Room')}</p>
       <h2 class="out">{t('Crée ton style', 'Create your style')}</h2>
-      <p class="lead">{t('Habille ton jouet de la tête aux pieds, puis va tomber avec classe.', 'Dress your toy from head to toe, then go fall in style.')}</p>
+      <p class="lead">{t('Habille ton personnage de la tête aux pieds, puis va tomber avec classe.', 'Dress your character from head to toe, then go fall in style.')}</p>
       <ul class="tags">{tags}</ul>
       <p class="fair">{CHECK}<span><b>{t('Beaucoup de cosmétiques se gagnent gratuitement, en jouant.', 'Lots of cosmetics are earned for free, just by playing.')}</b> {t('Les achats ne changent que ton look : rien à payer pour gagner.', 'Purchases only change your look: nothing to pay to win.')}</span></p>
     </div>
@@ -551,16 +548,24 @@ def follow_band(c):
 
 # ---------------------------------------------------------------- la page du jeu
 
+def ep_card(c, k, name, rule, cls=''):
+    """Une épreuve : l'image, puis le vrai jeu en mouvement (à la souris, ou au milieu de l'écran sur téléphone)."""
+    return (f'<article class="ep rise {cls}"><div class="ep-v" data-clip="{c.m("ep/%s.mp4" % k)}">'
+            f'<img src="{c.m("ep/%s.webp" % k)}" width="640" height="320" loading="lazy" alt=""></div>'
+            f'<div class="ep-t"><h3>{name}</h3><p>{rule}</p></div></article>').replace('rise "', 'rise"')
+
+
 @page('game')
 def game(c):
     t = c.t
     eps = '\n      '.join(
-        f'<article class="ep rise"><img src="{c.m("ep/%s.webp" % k)}" width="640" height="320" loading="lazy" alt=""><div><h3>{t(fr, en)}</h3><p>{t(*RULES[k])}</p></div></article>'
-        for k, fr, en in EPREUVES)
+        ep_card(c, k, t(fr, en), t(*RULES[k])) for k, fr, en in EPREUVES)
+    fins = '\n      '.join(ep_card(c, k, t(fr, en), t(rf, re_), 'fin') for k, fr, en, rf, re_ in FINALES)
     stat = lambda k, num, lab: f'<div class="bk {k} rise">{studs(2)}<span class="num">{num}</span><h3>{lab}</h3></div>'
     shots = '\n      '.join(
         f'<li><button type="button" data-full="{c.m("captures/%s.webp" % f)}"><img src="{c.m("captures/%s-p.webp" % f)}" width="720" height="405" loading="lazy" alt="{t(fr, en)}"></button></li>'
         for f, fr, en in SHOTS)
+    film = lambda f, alt: f'<div class="frame rise"><video class="loop" muted loop playsinline preload="none" poster="{c.m(f + ".jpg")}" data-src="{c.m(f + ".mp4")}" aria-label="{alt}"></video></div>'
     shot = lambda f, alt: f'<div class="frame rise"><img src="{c.m("captures/%s.webp" % f)}" width="1600" height="900" loading="lazy" alt="{alt}"></div>'
     qa = t([
         ("C'est quoi, l'accès anticipé ?", "Le jeu sort avant d'être fini. Tu peux déjà y jouer, et il grandit avec les retours des joueurs."),
@@ -572,7 +577,7 @@ def game(c):
     ], [
         ('What is Early Access?', 'The game comes out before it is finished. You can already play it, and it grows with player feedback.'),
         ('How long will it last?', 'Between 6 and 12 months, according to the current plan.'),
-        ('What happens during Early Access?', 'More challenges, more maps and more outfits.'),
+        ('What happens during Early Access?', 'More trials, more maps and more outfits.'),
         ('Will the price change?', 'No: the price stays the same during and after Early Access. It has not been announced yet.'),
         ('Do you have to pay to win?', 'No. In-game purchases only change your look, and lots of cosmetics are earned by playing.'),
         ('How can I give feedback?', "On Discord and on the game's Steam forums. That is where HugZ reads feedback."),
@@ -594,8 +599,8 @@ def game(c):
   <div class="hero-media"><picture><source media="(max-width:760px)" srcset="{c.m('sa-large-tel.webp')}"><img src="{c.m('sa-large.webp')}" alt="" fetchpriority="high"></picture></div>
   <div class="wrap hero-in">
     <h1><img src="{c.m('logo-smash-arena.webp')}" width="880" height="480" alt="Smash Arena"></h1>
-    <p class="lead">{t("Un jeu de soirée en ligne, jusqu'à 12 joueurs. Des jouets en briques, des épreuves déjantées, et tout est physique.",
-                      'An online party game for up to 12 players. Brick-built toys, wild challenges, and everything is physics.')}</p>
+    <p class="lead">{t("Un party game multijoueur en ligne, jusqu'à 12 joueurs. Des épreuves déjantées, et tout est physique.",
+                      'An online multiplayer party game for up to 12 players. Wild trials, and everything is physics.')}</p>
     <div class="cta-row">
       <a class="brick" id="cta-haut" data-cta href="{c.steam('jeu-haut')}" target="_blank" rel="noopener">{t('Ajouter à ma liste Steam', 'Add to your Steam wishlist')}</a>
       <a class="ghost" href="#bande-annonce" data-trailer>{PLAY}{t('Voir la bande-annonce', 'Watch the trailer')}</a>
@@ -612,7 +617,7 @@ def game(c):
     {trailer_block(c)}
     <div class="stats">
       {stat('k-sky', '12', t('joueurs en ligne', 'players online'))}
-      {stat('k-red', '15', t('épreuves', 'challenges'))}
+      {stat('k-red', '15', t('épreuves', 'trials'))}
       {stat('k-orange', '11', t('langues', 'languages'))}
       {stat('k-gold', '1', t('couronne à gagner', 'crown to win'))}
     </div>
@@ -621,10 +626,17 @@ def game(c):
 
 <section class="band b-blue edge on-dark" id="epreuves">
   <div class="wrap">
-    {sh(t('15 épreuves', '15 challenges'), t('Des épreuves qui ne pardonnent pas', 'Challenges that show no mercy'), out=True)}
-    <p class="intro">{t('Chaque épreuve a ses règles : courses, survie, équipes, et une grande finale.', 'Every challenge has its own rules: races, survival, teams, and a grand finale.')}</p>
+    {sh(t('15 épreuves', '15 trials'), t('Des épreuves qui ne pardonnent pas', 'Trials that show no mercy'), out=True)}
+    <p class="intro">{t('Courses, survie, équipes : chaque épreuve a ses règles.', 'Races, survival, teams: every trial has its own rules.')} <span class="souris">{t('Passe la souris sur une épreuve pour la voir en jeu.', 'Hover over a trial to see it in action.')}</span></p>
     <div class="ep-grid">
       {eps}
+    </div>
+    <div class="fins" id="finales">
+      <h3 class="out rise">{t('Et 3 finales pour une seule couronne', 'And 3 finales for a single crown')}</h3>
+      <p class="intro">{t("À la fin de L'Archipel, une finale est tirée au sort.", 'At the end of The Archipelago, one finale is drawn at random.')}</p>
+      <div class="ep-grid">
+      {fins}
+      </div>
     </div>
   </div>
 </section>
@@ -632,34 +644,34 @@ def game(c):
 <section class="band b-paper edge" id="modes">
   <div class="wrap">
     <div class="duo">
-      {shot('04-podium-couronne', t('Le podium, sous les confettis', 'The podium, under the confetti'))}
+      {shot('06-salon-12-joueurs', t('Le salon du jeu : douze joueurs prêts à partir', 'The game lobby: twelve players ready to go'))}
       <div class="rise">
-        <p class="eyebrow">{t('Le mode Soirée', 'Party Night mode')}</p>
-        <h2>{t('Tout se joue sur le podium', 'It all comes down to the podium')}</h2>
-        <p>{t("Enchaîne les épreuves avec tes amis, manche après manche, sous l'œil du présentateur. Les points tombent, le classement bouge.",
-              'Play challenge after challenge with your friends, round after round, under the eye of the show host. Points drop, rankings shift.')}</p>
-        {ticks(t(['Des points à chaque manche, selon ta place', 'Les points sont doublés à la finale', 'Le dernier du classement devient le Meneur : à lui les canons'],
-                 ['Points every round, based on your place', 'Points are doubled in the finale', 'Last on the scoreboard becomes the Leader: the cannons are theirs']))}
+        <p class="eyebrow">{t('Multijoueur en ligne', 'Online multiplayer')}</p>
+        <h2>{t("Jusqu'à 12 dans la même partie", 'Up to 12 in the same game')}</h2>
+        <p>{t("Crée ta partie ou rejoins-en une, avec un code ou dans la liste. Et pour t'entraîner, affronte des robots, de Tranquille à Brutal.",
+              'Host a game or join one, with a code or from the list. And to train, take on bots, from Easy to Brutal.')}</p>
+        {ticks(t(['Clavier-souris ou manette (Xbox, PlayStation)', '11 langues, dont le français', 'Un défi du jour et des records à battre', 'Un éditeur pour créer tes propres cartes'],
+                 ['Keyboard and mouse or controller (Xbox, PlayStation)', '11 languages, English included', 'A daily challenge and records to beat', 'An editor to build your own maps']))}
       </div>
     </div>
     <div class="duo flip">
-      {shot('05-demenageurs', t('Deux joueurs portent une grosse brique', 'Two players carry a big brick'))}
+      {film('soiree', t('Le vote sur la roue, une finale, puis le podium', 'The vote on the wheel, a finale, then the podium'))}
+      <div class="rise">
+        <p class="eyebrow">{t('Le mode Soirée', 'Party Night mode')}</p>
+        <h2>{t('Tout le monde vote, la roue décide', 'Everyone votes, the wheel decides')}</h2>
+        <p>{t("Enchaîne les épreuves avec les mêmes joueurs, manche après manche, jusqu'au podium. Les points tombent, le classement bouge.",
+              'Play trial after trial with the same players, round after round, all the way to the podium. Points drop, rankings shift.')}</p>
+        {ticks(t(['Plus une épreuve a de voix, plus sa part de roue est grande', 'Des points à chaque manche, doublés à la finale', 'Le dernier du classement devient le Meneur : à lui les canons'],
+                 ['The more votes a trial gets, the bigger its slice of the wheel', 'Points every round, doubled in the finale', 'Last on the scoreboard becomes the Leader: the cannons are theirs']))}
+      </div>
+    </div>
+    <div class="duo">
+      {film('physique', t('Des briques géantes tombent et bousculent les joueurs', 'Giant bricks fall and knock the players around'))}
       <div class="rise">
         <p class="eyebrow">{t('La physique', 'Physics')}</p>
         <h2>{t('Tout est physique', 'Everything is physics')}</h2>
         <p>{t('Les briques tombent, roulent et te bousculent pour de vrai. Aucune partie ne se passe deux fois de la même façon.',
               'Bricks fall, roll and knock you around for real. No two games ever play out the same way.')}</p>
-      </div>
-    </div>
-    <div class="duo">
-      {shot('01-parcours-boules', t('Des boules géantes dévalent les marches du Parcours', 'Giant balls roll down the steps of the Obstacle Course'))}
-      <div class="rise">
-        <p class="eyebrow">{t('En ligne ou en solo', 'Online or solo')}</p>
-        <h2>{t('Seul ou à plusieurs', 'Solo or with friends')}</h2>
-        <p>{t("Joue en ligne avec tes amis en partie privée, ou entraîne-toi contre des robots, du niveau Tranquille au niveau Brutal. Bats tes records et relève le défi du jour.",
-              'Play online with your friends in private games, or train against bots, from Easy to Brutal. Beat your records and take on the daily challenge.')}</p>
-        {ticks(t(['Clavier-souris ou manette (Xbox, PlayStation)', '11 langues, dont le français', 'Succès Steam', 'Éditeur de niveaux inclus'],
-                 ['Keyboard and mouse or controller (Xbox, PlayStation)', '11 languages, English included', 'Steam Achievements', 'Level editor included']))}
       </div>
     </div>
   </div>
@@ -669,7 +681,7 @@ def game(c):
 
 <section class="band b-light edge" id="images">
   <div class="wrap">
-    {sh(t('En images', 'In pictures'), t('Le jeu en 8 captures', 'The game in 8 screenshots'))}
+    {sh(t('En images', 'In pictures'), t('Le jeu en 12 captures', 'The game in 12 screenshots'))}
     <ul class="shots rise">
       {shots}
     </ul>
@@ -694,7 +706,7 @@ def game(c):
 {steam_band(c, 'jeu-cadre')}
 {follow_band(c)}''')
     return dict(
-        title=t('Smash Arena · Party game à physique, jusqu\'à 12 joueurs', 'Smash Arena · Physics party game for up to 12 players'),
+        title=t('Smash Arena · Party game en ligne, jusqu\'à 12 joueurs', 'Smash Arena · Online party game for up to 12 players'),
         desc=t(*GAME_DESC),
         main=main, hero=True)
 
@@ -718,13 +730,13 @@ def studio(c):
 <section class="band b-paper" id="histoire">
   <div class="wrap">
     <div class="duo">
-      <div class="frame rise"><video class="loop" muted loop playsinline preload="none" poster="{c.m('douze.jpg')}" data-src="{c.m('douze.mp4')}" aria-label="{t('Douze jouets en briques alignés avant le départ', 'Twelve brick toys lined up before the start')}"></video></div>
+      <div class="frame rise"><video class="loop" muted loop playsinline preload="none" poster="{c.m('couronne.jpg')}" data-src="{c.m('couronne.mp4')}" aria-label="{t('Le personnage orange de Smash Arena, couronné sur le podium', 'The orange Smash Arena character, crowned on the podium')}"></video></div>
       <div class="rise">
         <p class="eyebrow">{t('Le studio', 'The studio')}</p>
         <h2>{t('Un studio, un forgeron', 'One studio, one blacksmith')}</h2>
-        <p>{t("À la forge, il y a <b>HugZ</b>, tout seul. Il fait tout, de la première brique au dernier bouton.",
-              'At the forge there is <b>HugZ</b>, on his own. He does everything, from the first brick to the last button.')}</p>
-        <p>{t("Et il tape sur ses jeux jusqu'à ce qu'ils soient bons.", 'And he hammers on his games until they are good.')}</p>
+        <p>{t("À la forge, il y a <b>HugZ</b>. De la première brique au dernier bouton, tout passe par ses mains.",
+              'At the forge there is <b>HugZ</b>. From the first brick to the last button, everything goes through the same pair of hands.')}</p>
+        <p>{t("Et un jeu ne sort pas de la forge tant qu'il n'est pas bon.", 'And no game leaves the forge until it is good.')}</p>
         <p>{t('Le premier jeu de la forge s\'appelle Smash Arena. Il sort en accès anticipé début 2027.',
               'The first game from the forge is called Smash Arena. It comes out in Early Access in early 2027.')}</p>
       </div>
@@ -736,7 +748,7 @@ def studio(c):
   <div class="wrap">
     {sh(t('La recette', 'The recipe'), t('Comment on forge un jeu ici', 'How a game is forged here'))}
     <div class="cards">
-      <article class="card rise">{IC_HEART}<h3>{t("Du fun d'abord", 'Fun first')}</h3><p>{t('Des jeux simples à comprendre, pour rire entre amis dès la première partie.', 'Games that are easy to pick up, for laughs with friends from the very first round.')}</p></article>
+      <article class="card rise">{IC_HEART}<h3>{t("Du fun d'abord", 'Fun first')}</h3><p>{t('Des jeux simples à comprendre, pour rire à plusieurs dès la première partie.', 'Games that are easy to pick up, for laughs together from the very first round.')}</p></article>
       <article class="card rise">{IC_CROWN.replace('class="pic"', 'class="ico"')}<h3>{t('Rien à payer pour gagner', 'Nothing to pay to win')}</h3><p>{t('Les achats ne changent que le look. Jamais la partie.', 'Purchases only change the look. Never the game.')}</p></article>
       <article class="card rise">{IC_EAR}<h3>{t("À l'écoute des joueurs", 'Listening to players')}</h3><p>{t('Les retours du Discord et de Steam comptent. Le jeu grandit avec eux.', 'Feedback from Discord and Steam matters. The game grows with it.')}</p></article>
     </div>
@@ -752,7 +764,7 @@ def studio(c):
         <div>
           <span class="pill">{t('Accès anticipé · Début 2027', 'Early Access · Early 2027')}</span>
           <h3>Smash Arena</h3>
-          <p>{t("Un party game à physique, jusqu'à 12 joueurs en ligne. 15 épreuves, 1 seule couronne.", 'A physics party game for up to 12 players online. 15 challenges, only 1 crown.')}</p>
+          <p>{t("Un party game multijoueur en ligne, jusqu'à 12 joueurs. 15 épreuves, 1 seule couronne.", 'An online multiplayer party game for up to 12 players. 15 trials, only 1 crown.')}</p>
           <p class="go">{('<a href="%s">%s</a>' % (game_link, t('Voir le jeu', 'See the game'))) if game_link else ''}<a href="{c.steam('studio')}" target="_blank" rel="noopener">{t('Page Steam', 'Steam page')}</a></p>
         </div>
       </article>
@@ -764,8 +776,8 @@ def studio(c):
 {follow_band(c)}''')
     return dict(
         title=t('Le studio · Baguette Forge', 'The studio · Baguette Forge'),
-        desc=t('Baguette Forge est un tout petit studio français de jeux vidéo, tenu par un seul développeur, HugZ. Son premier jeu : Smash Arena.',
-               'Baguette Forge is a tiny French video game studio run by a solo developer, HugZ. Its first game: Smash Arena.'),
+        desc=t('Baguette Forge est un tout petit studio français de jeux vidéo, tenu par HugZ, développeur indépendant. Son premier jeu : Smash Arena.',
+               'Baguette Forge is a tiny French video game studio run by HugZ, an indie developer. Its first game: Smash Arena.'),
         main=main, hero=True)
 
 
@@ -789,8 +801,8 @@ def press(c):
     rows = [
         (t('Jeu', 'Game'), 'Smash Arena'),
         (t('Studio', 'Studio'), 'Baguette Forge (France)'),
-        (t('Développeur', 'Developer'), t('HugZ, en solo', 'HugZ, solo')),
-        (t('Genre', 'Genre'), t('Party game à physique, multijoueur en ligne', 'Physics party game, online multiplayer')),
+        (t('Développeur', 'Developer'), t('HugZ, développeur indépendant', 'HugZ, indie developer')),
+        (t('Genre', 'Genre'), t('Party game multijoueur en ligne, à physique', 'Online multiplayer party game, physics-driven')),
         (t('Joueurs', 'Players'), t("Jusqu'à 12 en ligne, ou seul contre des robots", 'Up to 12 online, or solo against bots')),
         (t('Plateforme', 'Platform'), 'PC (Steam)'),
         (t('Sortie', 'Release'), t('Accès anticipé, début 2027', 'Early Access, early 2027')),
@@ -805,14 +817,14 @@ def press(c):
         t('La fiche du jeu', 'Fact sheet'), ''.join(f'<dt>{k}</dt><dd>{v}</dd>' for k, v in rows))
     copies = [
         ('t1', t('En une phrase', 'In one sentence'),
-         t("Smash Arena est un party game à physique où jusqu'à 12 jouets en briques s'affrontent en ligne dans 15 épreuves déjantées.",
-           'Smash Arena is a physics party game where up to 12 brick-built toys battle online through 15 wild challenges.')),
+         t("Smash Arena est un party game multijoueur en ligne où jusqu'à 12 joueurs s'affrontent dans 15 épreuves déjantées.",
+           'Smash Arena is an online multiplayer party game where up to 12 players battle through 15 wild trials.')),
         ('t2', t('En quelques lignes', 'In a few lines'),
-         t("Un jeu de soirée en ligne jusqu'à 12 joueurs : des jouets en briques s'affrontent dans des épreuves déjantées où tout est physique. Courez, sautez, poussez, survivez au pont de verre et au Feu rouge… et montez sur le podium. Habillez votre jouet et défiez vos amis !",
-           'An online party game for up to 12 players: brick-built toys clash in wild, physics-driven challenges. Run, jump, shove, survive the glass bridge and Red Light… and climb onto the podium. Dress up your toy and challenge your friends!')),
+         t("Smash Arena est un party game multijoueur en ligne jusqu'à 12 joueurs, où tout est physique. Survivez à 15 épreuves, créez vos propres cartes dans l'éditeur et débloquez des tenues en jouant. Un seul repart avec la couronne.",
+           'Smash Arena is an online multiplayer party game for up to 12 players, where everything is physics. Survive 15 trials, build your own maps in the editor, and unlock outfits by playing. Only one takes the crown.')),
         ('t3', t('Le studio', 'The studio'),
-         t('Baguette Forge est un tout petit studio français de jeux vidéo, tenu par un seul développeur, HugZ. Smash Arena est son premier jeu.',
-           'Baguette Forge is a tiny French video game studio run by a solo developer, HugZ. Smash Arena is its first game.')),
+         t('Baguette Forge est un tout petit studio français de jeux vidéo, tenu par HugZ, développeur indépendant. Smash Arena est son premier jeu.',
+           'Baguette Forge is a tiny French video game studio run by HugZ, an indie developer. Smash Arena is its first game.')),
     ]
     boxes = '\n        '.join(
         f'<div class="copybox rise"><h3>{h}<button type="button" class="copy" data-copy="{i}">{t("Copier", "Copy")}</button></h3><p id="{i}">{txt}</p></div>'
@@ -820,15 +832,18 @@ def press(c):
 
     def asset(th, cls, name, info, f):
         return (f'<article class="asset rise"><div class="th {cls}"><img src="{c.m(th)}" loading="lazy" alt=""></div>'
-                f'<div class="tx"><b>{name}</b><small>{info}</small>{dl("kit/" + f)}</div></article>')
+                f'<div class="tx"><b>{name}</b><small>{info}</small>{dl(f if f.endswith(".mp4") else "kit/" + f)}</div></article>')
+    ba = lambda l: 'bande-annonce-%s.mp4' % l
     assets = '\n      '.join([
+        asset('bande-annonce.jpg', 'full', t('Bande-annonce, en français', 'Trailer, in French'), t('MP4, 720p, 1 min 05, avec le son', 'MP4, 720p, 1 min 05, with sound'), ba('fr')),
+        asset('couronne.jpg', 'full', t('Bande-annonce, en anglais', 'Trailer, in English'), t('MP4, 720p, 1 min 05, avec le son', 'MP4, 720p, 1 min 05, with sound'), ba('en')),
         asset('logo-smash-arena.webp', '', t('Logo Smash Arena', 'Smash Arena logo'), t('PNG, fond transparent', 'PNG, transparent background'), 'smash-arena-logo.png'),
         asset('baguette-forge.webp', 'dark', t('Logo Baguette Forge', 'Baguette Forge logo'), 'PNG, 1672 × 941', 'baguette-forge-logo.png'),
         asset('capsule.jpg', 'full', t("L'affiche", 'Key art'), 'PNG, 1232 × 706', 'smash-arena-affiche.png'),
         asset('sa-large.webp', 'full', t("L'affiche large", 'Wide key art'), 'PNG, 3840 × 1240', 'smash-arena-art-large.png'),
     ] + [
         asset(f'captures/{f}-p.webp', 'full', t('Capture %d', 'Screenshot %d') % i, 'JPG, 1920 × 1080', 'smash-arena-capture-%02d.jpg' % i)
-        for i, (f, _, _) in enumerate(SHOTS, 1)])
+        for i, (f, _, _) in enumerate(SHOTS[:10], 1)])
     yt = SOCIAL[1][1]
     main = strip(f'''
 <section class="phead on-dark" id="haut">
@@ -858,7 +873,7 @@ def press(c):
       {assets}
     </div>
     <p class="center">{dl('kit-presse-smash-arena.zip', t('Tout télécharger (.zip)', 'Download everything (.zip)')).replace('<a ', '<a class="brick" ')}</p>
-    <p class="intro" style="margin:26px auto 0">{t('La bande-annonce est sur', 'The trailer is on')} <a class="go-link" href="{yt}" target="_blank" rel="noopener">{t('la chaîne YouTube du jeu', "the game's YouTube channel")}</a>.</p>
+    <p class="intro" style="margin:26px auto 0">{t('Dans le .zip : 20 captures, les logos et les affiches. Les autres vidéos sont sur', 'In the .zip: 20 screenshots, the logos and the key art. More videos on')} <a class="go-link" href="{yt}" target="_blank" rel="noopener">{t('la chaîne YouTube du jeu', "the game's YouTube channel")}</a>.</p>
   </div>
 </section>
 
@@ -926,7 +941,7 @@ def contact(c):
       <p class="eyebrow">{t('Par mail', 'By email')}</p>
       <code id="mail-contact">{MAIL}</code>
       <div class="row"><button type="button" class="copy" data-copy="mail-contact">{t("Copier l'adresse", 'Copy the address')}</button>{mailto}</div>
-      <p>{t("HugZ est tout seul à la forge : il répond dès qu'il peut.", 'HugZ is alone at the forge: he replies as soon as he can.')}</p>
+      <p>{t("C'est HugZ qui lit et qui répond. Laisse-lui un peu de temps.", 'HugZ reads and answers every message. Please allow a little time.')}</p>
     </div>
   </div>
 </section>
@@ -1074,8 +1089,8 @@ def notfound(c):
 
 # ---------------------------------------------------------------- l'assemblage
 
-GAME_DESC = ("Smash Arena : un party game à physique jusqu'à 12 joueurs en ligne. 15 épreuves, des jouets en briques, 1 seule couronne. Accès anticipé sur Steam, début 2027.",
-             'Smash Arena: a physics party game for up to 12 players online. 15 challenges, brick-built toys, only 1 crown. Early Access on Steam, early 2027.')
+GAME_DESC = ("Smash Arena : un party game multijoueur en ligne jusqu'à 12 joueurs, où tout est physique. 15 épreuves, 1 seule couronne. Accès anticipé sur Steam, début 2027.",
+             'Smash Arena: an online multiplayer party game for up to 12 players, where everything is physics. 15 trials, only 1 crown. Early Access on Steam, early 2027.')
 
 
 def ld(c):
@@ -1095,6 +1110,10 @@ def ld(c):
             'playMode': ['MultiPlayer', 'SinglePlayer'],
             'numberOfPlayers': {'@type': 'QuantitativeValue', 'minValue': 1, 'maxValue': 12},
             'inLanguage': c.lang, 'author': {'@id': studio['@id']}, 'publisher': {'@id': studio['@id']},
+            'trailer': {'@type': 'VideoObject', 'name': c.t('Smash Arena, la bande-annonce', 'Smash Arena, the trailer'),
+                        'description': c.t(*GAME_DESC), 'thumbnailUrl': DOMAIN + '/media/bande-annonce.jpg',
+                        'uploadDate': '2026-12-30T12:00:00+01:00', 'duration': 'PT1M5S',
+                        'contentUrl': DOMAIN + '/media/bande-annonce-%s.mp4' % c.lang},
             'sameAs': STEAM})
     data = json.dumps({'@context': 'https://schema.org', '@graph': graph}, ensure_ascii=False, separators=(',', ':'))
     return '<script type="application/ld+json">%s</script>' % data.replace('</', '<\\/')
@@ -1168,6 +1187,7 @@ def artifact_main(c, d, css, js):
     """La page principale de l'aperçu : sans <html>/<head>/<body>, tout dedans."""
     return '\n'.join([
         '<title>Accueil Baguette Forge</title>',
+        '<meta name="claude:search" content="Aperçu privé du site du studio de jeux Baguette Forge : la page d\'accueil qui présente Smash Arena, un party game multijoueur en ligne, avec la bande-annonce, les épreuves, le Vestiaire et le lien Steam. Site de jeu vidéo coloré, en français et en anglais, avec les pages du jeu, du studio, de la presse et du contact.">',
         '<meta name="claude:viewport-fit-sides" content="cover">',
         '<link rel="stylesheet" href="%s">' % FONTS,
         '<style>\n%s</style>' % css, '', body(c, d), '', '<script>\n%s</script>' % js, ''])
@@ -1191,7 +1211,7 @@ def press_zip():
         return
     with zipfile.ZipFile(os.path.join(ROOT, OUT, 'media/kit-presse-smash-arena.zip'), 'w', zipfile.ZIP_STORED) as z:
         for f in sorted(os.listdir(kit)):
-            info = zipfile.ZipInfo('kit-presse-smash-arena/' + f, date_time=(2026, 11, 29, 12, 0, 0))
+            info = zipfile.ZipInfo('kit-presse-smash-arena/' + f, date_time=(2026, 12, 30, 12, 0, 0))
             info.external_attr = 0o644 << 16
             with open(os.path.join(kit, f), 'rb') as src:
                 z.writestr(info, src.read())
